@@ -1,0 +1,119 @@
+{
+  "options": {
+    "since": "2026-12-29T12:00:00Z",
+    "limit": 25,
+    "unread_only": true
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "url": "https://graph.microsoft.com/v1.0/me",
+      "query": {},
+      "json": {
+        "displayName": "Mo Example",
+        "mail": "mo@example.com",
+        "userPrincipalName": "mo@corp.example.com"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "https://graph.microsoft.com/v1.0/search/query",
+      "query": {},
+      "body_contains": "LastModifiedTime>=2026-12-29",
+      "json": {
+        "value": [
+          {
+            "hitsContainers": [
+              {
+                "hits": [
+                  {
+                    "resource": {
+                      "id": "f1",
+                      "name": "Budget.xlsx",
+                      "lastModifiedDateTime": "2026-12-30T09:30:00Z",
+                      "webUrl": "https://sp.example/f1",
+                      "lastModifiedBy": {
+                        "user": {
+                          "displayName": "Sam"
+                        }
+                      },
+                      "parentReference": {
+                        "driveId": "d1"
+                      }
+                    }
+                  },
+                  {
+                    "resource": {
+                      "id": "f2",
+                      "name": "Mine.docx",
+                      "lastModifiedDateTime": "2026-12-30T09:20:00Z",
+                      "webUrl": "https://sp.example/f2",
+                      "lastModifiedBy": {
+                        "user": {
+                          "displayName": "M. E.",
+                          "email": "MO@corp.example.com"
+                        }
+                      },
+                      "parentReference": {
+                        "driveId": "d1"
+                      }
+                    }
+                  },
+                  {
+                    "resource": {
+                      "id": "f3",
+                      "name": "Mine2.docx",
+                      "lastModifiedDateTime": "2026-12-30T09:10:00Z",
+                      "webUrl": "https://sp.example/f3",
+                      "lastModifiedBy": {
+                        "user": {
+                          "displayName": "Mo Example"
+                        }
+                      },
+                      "parentReference": {
+                        "driveId": "d1"
+                      }
+                    }
+                  },
+                  {
+                    "resource": {
+                      "id": "f4",
+                      "name": "Early.docx",
+                      "lastModifiedDateTime": "2026-12-29T01:00:00Z",
+                      "webUrl": "https://sp.example/f4",
+                      "lastModifiedBy": {
+                        "user": {
+                          "displayName": "Sam"
+                        }
+                      },
+                      "parentReference": {
+                        "driveId": "d1"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "notifications": [
+      {
+        "id": "sharepoint:d1:f1",
+        "source": "sharepoint",
+        "kind": "file",
+        "title": "Budget.xlsx",
+        "preview": "Sam changed this file",
+        "sender": "Sam",
+        "timestamp": "2026-12-30T09:30:00Z",
+        "url": "https://sp.example/f1",
+        "is_unread": null
+      }
+    ],
+    "errors": {},
+    "warnings": {}
+  }
+}

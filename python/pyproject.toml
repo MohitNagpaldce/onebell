@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "onebell"
+version = "0.1.0"
+description = "One list for your Slack, Gmail, Outlook, Teams and SharePoint notifications"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mohit Nagpal" }]
+keywords = ["notifications", "inbox", "slack", "gmail", "outlook", "teams", "sharepoint", "microsoft-graph", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "build>=1.2"]
+
+[project.scripts]
+onebell = "onebell.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MohitNagpaldce/onebell"
+Issues = "https://github.com/MohitNagpaldce/onebell/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/onebell"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

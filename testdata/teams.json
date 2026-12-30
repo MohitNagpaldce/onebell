@@ -1,0 +1,232 @@
+{
+  "options": {
+    "since": "2026-12-29T12:00:00Z",
+    "limit": 25,
+    "unread_only": true
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "url": "https://graph.microsoft.com/v1.0/me",
+      "query": {
+        "$select": "id"
+      },
+      "json": {
+        "id": "me"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://graph.microsoft.com/v1.0/me/chats",
+      "query": {
+        "$expand": "lastMessagePreview",
+        "$top": "50"
+      },
+      "json": {
+        "@odata.nextLink": "https://graph.microsoft.com/v1.0/me/chats?$skiptoken=abc",
+        "value": [
+          {
+            "id": "c1",
+            "topic": null,
+            "webUrl": "https://teams.example/c1",
+            "viewpoint": {
+              "isHidden": false,
+              "lastMessageReadDateTime": "2026-12-30T11:00:00Z"
+            },
+            "lastMessagePreview": {
+              "id": "1",
+              "createdDateTime": "2026-12-30T11:30:00.1234567Z",
+              "isDeleted": false,
+              "messageType": "message",
+              "from": {
+                "user": {
+                  "id": "u1",
+                  "displayName": "Kim"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "<p>Hi&nbsp;<b>there</b> &lt;3</p>"
+              }
+            }
+          },
+          {
+            "id": "c2",
+            "topic": null,
+            "webUrl": "https://teams.example/c2",
+            "viewpoint": {
+              "isHidden": false,
+              "lastMessageReadDateTime": "2026-12-30T11:25:00Z"
+            },
+            "lastMessagePreview": {
+              "id": "2",
+              "createdDateTime": "2026-12-30T11:20:00Z",
+              "isDeleted": false,
+              "messageType": "message",
+              "from": {
+                "user": {
+                  "id": "u2",
+                  "displayName": "Lee"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "read already"
+              }
+            }
+          },
+          {
+            "id": "c3",
+            "topic": null,
+            "webUrl": "https://teams.example/c3",
+            "viewpoint": {
+              "isHidden": false,
+              "lastMessageReadDateTime": "2026-12-30T11:00:00Z"
+            },
+            "lastMessagePreview": {
+              "id": "3",
+              "createdDateTime": "2026-12-30T11:10:00Z",
+              "isDeleted": false,
+              "messageType": "message",
+              "from": {
+                "user": {
+                  "id": "me",
+                  "displayName": "Me"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "my own"
+              }
+            }
+          },
+          {
+            "id": "c4",
+            "topic": null,
+            "webUrl": "https://teams.example/c4",
+            "viewpoint": {
+              "isHidden": false,
+              "lastMessageReadDateTime": "2026-12-30T11:00:00Z"
+            },
+            "lastMessagePreview": {
+              "id": "4",
+              "createdDateTime": "2026-12-30T11:05:00Z",
+              "isDeleted": false,
+              "messageType": "systemEventMessage",
+              "from": {
+                "user": {
+                  "id": null,
+                  "displayName": null
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": ""
+              }
+            }
+          },
+          {
+            "id": "c5",
+            "topic": null,
+            "webUrl": "https://teams.example/c5",
+            "viewpoint": {
+              "isHidden": false,
+              "lastMessageReadDateTime": "2026-12-30T11:00:00Z"
+            },
+            "lastMessagePreview": null
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://graph.microsoft.com/v1.0/me/chats",
+      "query": {
+        "$skiptoken": "abc"
+      },
+      "json": {
+        "@odata.nextLink": "https://graph.microsoft.com/v1.0/me/chats?$skiptoken=never",
+        "value": [
+          {
+            "id": "c6",
+            "topic": "Launch",
+            "webUrl": "https://teams.example/c6",
+            "viewpoint": {
+              "isHidden": false,
+              "lastMessageReadDateTime": "2026-12-30T07:00:00Z"
+            },
+            "lastMessagePreview": {
+              "id": "6",
+              "createdDateTime": "2026-12-30T08:00:00Z",
+              "isDeleted": false,
+              "messageType": "message",
+              "from": {
+                "application": {
+                  "id": "a1",
+                  "displayName": "Build bot"
+                }
+              },
+              "body": {
+                "contentType": "text",
+                "content": "Build failed"
+              }
+            }
+          },
+          {
+            "id": "c7",
+            "topic": null,
+            "webUrl": "https://teams.example/c7",
+            "viewpoint": {
+              "isHidden": false,
+              "lastMessageReadDateTime": "2026-12-01T00:00:00Z"
+            },
+            "lastMessagePreview": {
+              "id": "7",
+              "createdDateTime": "2026-12-20T08:00:00Z",
+              "isDeleted": false,
+              "messageType": "message",
+              "from": {
+                "user": {
+                  "id": "u1",
+                  "displayName": "Kim"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "old"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "notifications": [
+      {
+        "id": "teams:c1:1",
+        "source": "teams",
+        "kind": "chat",
+        "title": "Chat with Kim",
+        "preview": "Hi there <3",
+        "sender": "Kim",
+        "timestamp": "2026-12-30T11:30:00Z",
+        "url": "https://teams.example/c1",
+        "is_unread": true
+      },
+      {
+        "id": "teams:c6:6",
+        "source": "teams",
+        "kind": "chat",
+        "title": "Launch",
+        "preview": "Build failed",
+        "sender": "Build bot",
+        "timestamp": "2026-12-30T08:00:00Z",
+        "url": "https://teams.example/c6",
+        "is_unread": true
+      }
+    ],
+    "errors": {},
+    "warnings": {}
+  }
+}

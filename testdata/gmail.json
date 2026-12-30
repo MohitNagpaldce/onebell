@@ -1,0 +1,111 @@
+{
+  "options": {
+    "since": "2026-12-29T12:00:00Z",
+    "limit": 25,
+    "unread_only": true
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages",
+      "query": {
+        "q": "in:inbox after:1798545600 is:unread",
+        "maxResults": "25"
+      },
+      "json": {
+        "messages": [
+          {
+            "id": "m1",
+            "threadId": "t1"
+          },
+          {
+            "id": "m2",
+            "threadId": "t2"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/m1",
+      "query": {
+        "format": "metadata"
+      },
+      "json": {
+        "id": "m1",
+        "threadId": "t1",
+        "labelIds": [
+          "INBOX",
+          "UNREAD"
+        ],
+        "snippet": "Don&#39;t forget &amp; reply",
+        "internalDate": "1798632000000",
+        "payload": {
+          "headers": [
+            {
+              "name": "From",
+              "value": "Ana Lee <ana@example.com>"
+            },
+            {
+              "name": "Subject",
+              "value": "Lunch\u001b[31m?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/m2",
+      "query": {
+        "format": "metadata"
+      },
+      "json": {
+        "id": "m2",
+        "threadId": "t2",
+        "labelIds": [
+          "INBOX",
+          "UNREAD"
+        ],
+        "snippet": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "internalDate": "1798628400000",
+        "payload": {
+          "headers": [
+            {
+              "name": "From",
+              "value": "bot@example.com"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expected": {
+    "notifications": [
+      {
+        "id": "gmail:m1",
+        "source": "gmail",
+        "kind": "mail",
+        "title": "Lunch[31m?",
+        "preview": "Don't forget & reply",
+        "sender": "Ana Lee",
+        "timestamp": "2026-12-30T12:00:00Z",
+        "url": "https://mail.google.com/mail/#all/t1",
+        "is_unread": true
+      },
+      {
+        "id": "gmail:m2",
+        "source": "gmail",
+        "kind": "mail",
+        "title": "(no subject)",
+        "preview": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+        "sender": "bot@example.com",
+        "timestamp": "2026-12-30T11:00:00Z",
+        "url": "https://mail.google.com/mail/#all/t2",
+        "is_unread": true
+      }
+    ],
+    "errors": {},
+    "warnings": {}
+  }
+}

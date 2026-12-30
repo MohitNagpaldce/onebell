@@ -1,0 +1,72 @@
+{
+  "options": {
+    "since": "2026-12-29T12:00:00Z",
+    "limit": 25,
+    "unread_only": true
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "url": "https://graph.microsoft.com/v1.0/me/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "receivedDateTime ge 2026-12-29T12:00:00Z and isRead eq false",
+        "$orderby": "receivedDateTime desc",
+        "$top": "25"
+      },
+      "json": {
+        "value": [
+          {
+            "id": "o1",
+            "subject": "Plan",
+            "bodyPreview": "First line\r\nSecond line",
+            "from": {
+              "emailAddress": {
+                "name": "Sam",
+                "address": "sam@example.com"
+              }
+            },
+            "receivedDateTime": "2026-12-30T10:00:00Z",
+            "isRead": false,
+            "webLink": "https://outlook.example/o1"
+          },
+          {
+            "id": "o2",
+            "subject": "",
+            "bodyPreview": "",
+            "receivedDateTime": "2026-12-30T09:00:00Z",
+            "isRead": false,
+            "webLink": "https://outlook.example/o2"
+          }
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "notifications": [
+      {
+        "id": "outlook:o1",
+        "source": "outlook",
+        "kind": "mail",
+        "title": "Plan",
+        "preview": "First line Second line",
+        "sender": "Sam",
+        "timestamp": "2026-12-30T10:00:00Z",
+        "url": "https://outlook.example/o1",
+        "is_unread": true
+      },
+      {
+        "id": "outlook:o2",
+        "source": "outlook",
+        "kind": "mail",
+        "title": "(no subject)",
+        "preview": "",
+        "sender": "",
+        "timestamp": "2026-12-30T09:00:00Z",
+        "url": "https://outlook.example/o2",
+        "is_unread": true
+      }
+    ],
+    "errors": {},
+    "warnings": {}
+  }
+}

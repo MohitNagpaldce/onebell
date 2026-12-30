@@ -1,0 +1,206 @@
+{
+  "options": {
+    "since": "2026-12-29T12:00:00Z",
+    "limit": 25,
+    "unread_only": true
+  },
+  "slack_channels": [
+    "C1"
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/auth.test",
+      "query": {},
+      "json": {
+        "ok": true,
+        "user_id": "UME",
+        "url": "https://acme.slack.com/"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/users.conversations",
+      "query": {
+        "types": "im,mpim"
+      },
+      "json": {
+        "ok": true,
+        "channels": [
+          {
+            "id": "D1"
+          },
+          {
+            "id": "D2",
+            "is_user_deleted": true
+          },
+          {
+            "id": "G1"
+          }
+        ],
+        "response_metadata": {
+          "next_cursor": ""
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/conversations.history",
+      "query": {
+        "channel": "D1",
+        "oldest": "1798545600.000000"
+      },
+      "json": {
+        "ok": true,
+        "messages": [
+          {
+            "type": "message",
+            "user": "U1",
+            "text": "Hi <@UME>, see <https://x.example/a|the doc> &amp; reply",
+            "ts": "1798628400.000200"
+          },
+          {
+            "type": "message",
+            "user": "UME",
+            "text": "mine",
+            "ts": "1798628400.000150"
+          },
+          {
+            "type": "message",
+            "user": "U1",
+            "text": "already read",
+            "ts": "1798628400.000100"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/conversations.info",
+      "query": {
+        "channel": "D1"
+      },
+      "json": {
+        "ok": true,
+        "channel": {
+          "id": "D1",
+          "is_im": true,
+          "last_read": "1798628400.000100"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/conversations.history",
+      "query": {
+        "channel": "G1"
+      },
+      "json": {
+        "ok": true,
+        "messages": []
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/conversations.history",
+      "query": {
+        "channel": "C1"
+      },
+      "json": {
+        "ok": true,
+        "messages": [
+          {
+            "type": "message",
+            "subtype": "channel_join",
+            "user": "U1",
+            "text": "<@UME> joined",
+            "ts": "1798624800.000300"
+          },
+          {
+            "type": "message",
+            "user": "U1",
+            "text": "not for you",
+            "ts": "1798624800.000200"
+          },
+          {
+            "type": "message",
+            "subtype": "bot_message",
+            "username": "Deploys",
+            "text": "<@UME> approve?",
+            "ts": "1798624800.000100"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/conversations.info",
+      "query": {
+        "channel": "C1"
+      },
+      "json": {
+        "ok": true,
+        "channel": {
+          "id": "C1",
+          "name": "ops"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/users.info",
+      "query": {
+        "user": "U1"
+      },
+      "json": {
+        "ok": true,
+        "user": {
+          "name": "pri",
+          "real_name": "Priya R",
+          "profile": {
+            "display_name": "Priya"
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://slack.com/api/users.info",
+      "query": {
+        "user": "UME"
+      },
+      "json": {
+        "ok": false,
+        "error": "user_not_found"
+      }
+    }
+  ],
+  "expected": {
+    "notifications": [
+      {
+        "id": "slack:D1:1798628400.000200",
+        "source": "slack",
+        "kind": "direct_message",
+        "title": "Message from Priya",
+        "preview": "Hi @UME, see the doc & reply",
+        "sender": "Priya",
+        "timestamp": "2026-12-30T11:00:00Z",
+        "url": "https://acme.slack.com/archives/D1/p1798628400000200",
+        "is_unread": true
+      },
+      {
+        "id": "slack:C1:1798624800.000100",
+        "source": "slack",
+        "kind": "mention",
+        "title": "Deploys mentioned you in #ops",
+        "preview": "@UME approve?",
+        "sender": "Deploys",
+        "timestamp": "2026-12-30T10:00:00Z",
+        "url": "https://acme.slack.com/archives/C1/p1798624800000100",
+        "is_unread": null
+      }
+    ],
+    "errors": {},
+    "warnings": {}
+  }
+}
